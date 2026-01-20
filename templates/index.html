@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Deutsch lernen</title>
+    <style>
+        body { font-family: Arial; text-align: center; padding: 50px; }
+        input { padding: 5px; font-size: 16px; }
+        button { padding: 5px 10px; font-size: 16px; margin-left: 5px; }
+        h2 { color: #2E86C1; }
+        p { font-size: 18px; font-weight: bold; }
+        a { margin: 10px; display: inline-block; }
+        .lang-button { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>
+        {% if lang == "de" %}
+            Wörter lernen
+        {% else %}
+            Вивчення слів
+        {% endif %}
+    </h1>
+
+    <h2>
+        {% if lang == "de" %}
+            {{ word.de }}
+        {% else %}
+            {{ word.ua }}
+        {% endif %}
+    </h2>
+
+    <form method="post">
+        <input type="hidden" name="word_de" value="{{ word.de }}">
+        <input type="text" name="answer" value="{{ user_input }}"
+               placeholder="{% if lang == 'de' %}Geben Sie die Übersetzung ein{% else %}Введіть переклад{% endif %}">
+        <button type="submit">
+            {% if lang == "de" %}Überprüfen{% else %}Перевірити{% endif %}
+        </button>
+    </form>
+
+    <form method="get" style="margin-top: 10px;">
+        <input type="hidden" name="lang" value="{{ lang }}">
+        <button type="submit">
+            {% if lang == "de" %}Nächstes Wort{% else %}Наступне слово{% endif %}
+        </button>
+    </form>
+
+    <form method="get" class="lang-button">
+        <input type="hidden" name="lang" value="{% if lang == 'de' %}ua{% else %}de{% endif %}">
+        <button type="submit">
+            {% if lang == 'de' %}Українська{% else %}Deutsch{% endif %}
+        </button>
+    </form>
+
+    <p>{{ feedback }}</p>
+</body>
+</html>
